@@ -991,7 +991,7 @@ This project demonstrates practical implementation of:
 
 ## Gunjan Kumar Gaurav
 
-**Senior Cloud & DevSecOps Consultant**
+**Cloud and DevOps Engineer**
 
 **Azure | Terraform | DevSecOps | Cloud Architecture | Automation | GenAI**
 
