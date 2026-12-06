@@ -6,8 +6,8 @@ resource "azurerm_network_interface" "this" {
   location            = var.location
   resource_group_name = var.resource_group_name
 
-  enable_accelerated_networking = each.value.enable_accelerated_networking
-  enable_ip_forwarding          = each.value.enable_ip_forwarding
+  ip_forwarding_enabled          = each.value.enable_ip_forwarding
+  accelerated_networking_enabled = each.value.enable_accelerated_networking
 
   ip_configuration {
 
