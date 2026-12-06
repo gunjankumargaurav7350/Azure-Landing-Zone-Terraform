@@ -300,7 +300,7 @@ locals {
 
       computer_name = "vm-agent-dev"
 
-      size = "Standard_D2s_v5"
+      size = "Standard_D2s_v4"
 
 
       zone = "1"
@@ -516,7 +516,7 @@ locals {
 
         name = "system"
 
-        vm_size = "Standard_D2s_v5"
+        vm_size = "Standard_D2s_v4"
 
         node_count = 1
 
@@ -628,8 +628,6 @@ locals {
       name = "rsv-vcp-dev"
 
       sku = "Standard"
-
-      soft_delete_enabled = true
 
       storage_mode_type = "GeoRedundant"
 

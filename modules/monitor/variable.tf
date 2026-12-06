@@ -10,12 +10,12 @@ variable "metric_alerts" {
 
   type = map(object({
 
-    name             = string
-    scopes           = list(string)
-    description      = string
-    severity         = number
-    frequency        = string
-    window_size      = string
+    name        = string
+    scopes      = list(string)
+    description = string
+    severity    = number
+    frequency   = string
+    window_size = string
 
     metric_namespace = string
     metric_name      = string
@@ -23,7 +23,7 @@ variable "metric_alerts" {
     operator         = string
     threshold        = number
 
-    action_group_id  = string
+    action_group_id = string
 
   }))
 

@@ -10,11 +10,11 @@ variable "backup_policies" {
 
   type = map(object({
 
-    name             = string
-    timezone         = string
-    frequency        = string
-    time             = string
-    retention_daily  = number
+    name            = string
+    timezone        = string
+    frequency       = string
+    time            = string
+    retention_daily = number
 
   }))
 

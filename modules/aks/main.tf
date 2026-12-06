@@ -7,16 +7,16 @@ resource "azurerm_kubernetes_cluster" "this" {
   resource_group_name = var.resource_group_name
   dns_prefix          = each.value.dns_prefix
 
-  kubernetes_version  = each.value.kubernetes_version
-  sku_tier            = each.value.sku_tier
+  kubernetes_version = each.value.kubernetes_version
+  sku_tier           = each.value.sku_tier
 
   default_node_pool {
 
-    name                = each.value.default_node_pool.name
-    vm_size             = each.value.default_node_pool.vm_size
-    node_count          = each.value.default_node_pool.node_count
-    os_disk_size_gb     = each.value.default_node_pool.os_disk_size_gb
-    vnet_subnet_id      = each.value.default_node_pool.vnet_subnet_id
+    name                 = each.value.default_node_pool.name
+    vm_size              = each.value.default_node_pool.vm_size
+    node_count           = each.value.default_node_pool.node_count
+    os_disk_size_gb      = each.value.default_node_pool.os_disk_size_gb
+    vnet_subnet_id       = each.value.default_node_pool.vnet_subnet_id
     orchestrator_version = each.value.kubernetes_version
 
   }
@@ -29,12 +29,12 @@ resource "azurerm_kubernetes_cluster" "this" {
 
   network_profile {
 
-  network_plugin    = each.value.network_plugin
-  network_policy    = each.value.network_policy
-  load_balancer_sku = each.value.load_balancer_sku
+    network_plugin    = each.value.network_plugin
+    network_policy    = each.value.network_policy
+    load_balancer_sku = each.value.load_balancer_sku
 
-  outbound_type = "userDefinedRouting"
-}
+    outbound_type = "userDefinedRouting"
+  }
 
   oms_agent {
 

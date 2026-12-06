@@ -1010,3 +1010,7 @@ If this project helps you understand Azure Landing Zone architecture, consider g
 This repository is maintained as a hands-on Azure, Terraform and DevSecOps learning/portfolio project.
 
 Before production adoption, infrastructure should be reviewed and hardened according to the organization's security, compliance, availability, networking and operational requirements.
+
+### 📐 Architecture & Pipeline Design Docs
+- [High-Level Design (HLD)](./docs/HLD.md) — Hub-Spoke segmentation, UDR/subnet `depends_on` ordering, Central India VM quota (`Standard_D2s_v4`), and SSH/backup design.
+- [Low-Level Design (LLD)](./docs/LLD.md) — Exact module dependency matrix, provider locks, compute SKUs, and CI/CD pipeline flow.

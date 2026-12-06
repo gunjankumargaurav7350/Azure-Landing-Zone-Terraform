@@ -12,8 +12,8 @@ resource "azurerm_monitor_diagnostic_setting" "this" {
 
   }
 
-enabled_metric {
-  category = "AllMetrics"
-}
+  enabled_metric {
+    category = "AllMetrics"
+  }
 
 }

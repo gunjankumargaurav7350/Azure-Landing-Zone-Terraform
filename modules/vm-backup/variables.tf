@@ -10,7 +10,7 @@ variable "protected_vms" {
 
   type = map(object({
 
-    source_vm_id    = string
+    source_vm_id     = string
     backup_policy_id = string
 
   }))

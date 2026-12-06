@@ -16,7 +16,6 @@ variable "recovery_services_vaults" {
 
     name                         = string
     sku                          = string
-    soft_delete_enabled          = bool
     storage_mode_type            = string
     cross_region_restore_enabled = bool
 

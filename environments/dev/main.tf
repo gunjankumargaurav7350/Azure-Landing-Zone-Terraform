@@ -86,6 +86,11 @@ module "nsg_association" {
 
   }
 
+  depends_on = [
+    module.subnet,
+    module.network_security_group
+  ]
+
 }
 
 module "route_table" {
@@ -140,6 +145,12 @@ module "route_table_association" {
     }
 
   }
+
+  depends_on = [
+    module.subnet,
+    module.route_table,
+    module.nsg_association
+  ]
 
 }
 
@@ -220,6 +231,13 @@ module "linux_vm" {
 
   tags = local.common_tags
 
+  depends_on = [
+    module.network_interface,
+    module.nsg_association,
+    module.route_table_association,
+    tls_private_key.linux_vm_ssh
+  ]
+
 }
 
 module "managed_identity" {
@@ -260,6 +278,12 @@ module "application_gateway" {
   }
 
   tags = local.common_tags
+
+  depends_on = [
+    module.nsg_association,
+    module.route_table_association,
+    module.public_ip
+  ]
 
 }
 
@@ -417,6 +441,14 @@ module "private_endpoint" {
 
   tags = local.common_tags
 
+  depends_on = [
+    module.nsg_association,
+    module.route_table_association,
+    module.key_vault,
+    module.storage_account,
+    module.private_dns
+  ]
+
 }
 
 module "acr" {
@@ -465,6 +497,13 @@ module "aks" {
   }
 
   tags = local.common_tags
+
+  depends_on = [
+    module.route_table_association,
+    module.nsg_association,
+    module.azure_firewall,
+    module.log_analytics
+  ]
 
 }
 
@@ -653,6 +692,12 @@ module "vm_backup" {
     }
 
   }
+
+  depends_on = [
+    module.recovery_services_vault,
+    module.backup_policy,
+    module.linux_vm
+  ]
 
 }
 

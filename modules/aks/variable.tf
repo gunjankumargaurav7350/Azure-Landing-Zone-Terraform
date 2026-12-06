@@ -14,14 +14,14 @@ variable "aks_clusters" {
 
   type = map(object({
 
-    name                 = string
-    dns_prefix           = string
-    kubernetes_version   = string
-    sku_tier             = string
+    name               = string
+    dns_prefix         = string
+    kubernetes_version = string
+    sku_tier           = string
 
-    network_plugin       = string
-    network_policy       = string
-    load_balancer_sku    = string
+    network_plugin    = string
+    network_policy    = string
+    load_balancer_sku = string
 
     log_analytics_workspace_id = string
 

@@ -14,10 +14,10 @@ variable "bastions" {
 
   type = map(object({
 
-    name          = string
-    sku           = string
-    subnet_id     = string
-    public_ip_id  = string
+    name         = string
+    sku          = string
+    subnet_id    = string
+    public_ip_id = string
 
   }))
 

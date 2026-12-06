@@ -2,6 +2,7 @@ trigger:
   branches:
     include:
       - main
+      - feature/*
   paths:
     include:
       - environments/dev/**
@@ -22,23 +23,29 @@ variables:
 
 stages:
   - stage: validate
-    displayName: Validate
+    displayName: 'Stage 1: Format, Validate & TFLint'
     jobs:
       - job: tf_validate
-        displayName: Terraform Validate
+        displayName: Terraform Validate & Lint
         steps:
           - task: TerraformInstaller@1
             inputs:
               terraformVersion: $(tf_version)
 
           - script: |
-              terraform fmt -check -recursive $(tf_dir)
+              set -e
+              terraform fmt -check -recursive
               terraform -chdir=$(tf_dir) init -backend=false
               terraform -chdir=$(tf_dir) validate
             displayName: Format and Validate
 
+          - script: |
+              curl -s https://raw.githubusercontent.com/terraform-linters/tflint/master/install_linux.sh | bash
+              tflint --chdir=$(tf_dir)
+            displayName: TFLint Check
+
   - stage: security
-    displayName: Security Scan
+    displayName: 'Stage 2: Security Scan'
     dependsOn: validate
     jobs:
       - job: security_scan
@@ -57,3 +64,36 @@ stages:
               curl -sSfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
               trivy config $(tf_dir) --exit-code 0
             displayName: Trivy Scan
+
+  - stage: deploy_dev
+    displayName: 'Stage 3: Plan & Apply (Optional Service Connection)'
+    dependsOn: security
+    condition: and(succeeded(), ne(variables['azureServiceConnection'], ''))
+    jobs:
+      - deployment: apply_dev
+        environment: 'dev-landing-zone'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - task: TerraformInstaller@1
+                  inputs:
+                    terraformVersion: $(tf_version)
+                - task: AzureCLI@2
+                  displayName: 'Terraform Plan & Apply (Dev)'
+                  inputs:
+                    azureSubscription: $(azureServiceConnection)
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    addSpnToEnvironment: true
+                    inlineScript: |
+                      set -e
+                      export ARM_CLIENT_ID=$servicePrincipalId
+                      export ARM_TENANT_ID=$tenantId
+                      export ARM_SUBSCRIPTION_ID=$(az account show --query id -o tsv)
+                      export TF_VAR_subscription_id=$ARM_SUBSCRIPTION_ID
+                      export TF_VAR_tenant_id=$ARM_TENANT_ID
+                      terraform -chdir=$(tf_dir) init -input=false
+                      terraform -chdir=$(tf_dir) plan -out=tfplan -input=false
+                      terraform -chdir=$(tf_dir) apply -auto-approve tfplan
