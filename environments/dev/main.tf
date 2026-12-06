@@ -184,6 +184,14 @@ module "network_interface" {
 }
 
 
+resource "tls_private_key" "linux_vm_ssh" {
+
+  algorithm = "RSA"
+
+  rsa_bits = 4096
+
+}
+
 module "linux_vm" {
 
   source = "../../modules/linux-vm"
@@ -199,6 +207,12 @@ module "linux_vm" {
     key => merge(value, {
 
       network_interface_id = module.network_interface.network_interface_id["linux"]
+
+      public_key = coalesce(
+        var.admin_ssh_public_key,
+        value.public_key,
+        tls_private_key.linux_vm_ssh.public_key_openssh
+      )
 
     })
 

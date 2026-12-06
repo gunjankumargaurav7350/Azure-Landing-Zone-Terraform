@@ -307,7 +307,7 @@ locals {
 
       admin_username = "azureuser"
 
-      public_key = coalesce(var.admin_ssh_public_key, try(trimspace(file(pathexpand("~/.ssh/id_rsa.pub"))), "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMockKeyPlaceholderOnlyForValidation ops@example.local"))
+      public_key = try(trimspace(file(pathexpand("~/.ssh/id_rsa.pub"))), null)
 
       os_disk = {
 
