@@ -5,6 +5,7 @@ trigger:
   paths:
     include:
       - environments/dev/**
+      - modules/**
       - azure-pipelines.yml
 
 pr:
@@ -16,7 +17,7 @@ pool:
   vmImage: 'ubuntu-latest'
 
 variables:
-  tf_version: '1.9.5'
+  tf_version: '1.14.7'
   tf_dir: '$(System.DefaultWorkingDirectory)/environments/dev'
 
 stages:
